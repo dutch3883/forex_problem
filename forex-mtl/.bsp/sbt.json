@@ -1,0 +1,1 @@
+{"name":"sbt","version":"1.11.4","bspVersion":"2.1.0-M1","languages":["scala"],"argv":["/Users/panuwachboonyasup/.sdkman/candidates/java/25.0.2-tem/bin/java","-Xms100m","-Xmx100m","-classpath","/Users/panuwachboonyasup/.sdkman/candidates/sbt/1.12.9/bin/sbt-launch.jar","-Dsbt.script=/Users/panuwachboonyasup/.sdkman/candidates/sbt/current/bin/sbt","xsbt.boot.Boot","-bsp"]}
