@@ -27,16 +27,13 @@ object Currency {
     case USD => "USD"
   }
 
-  def fromString(s: String): Currency = s.toUpperCase match {
-    case "AUD" => AUD
-    case "CAD" => CAD
-    case "CHF" => CHF
-    case "EUR" => EUR
-    case "GBP" => GBP
-    case "NZD" => NZD
-    case "JPY" => JPY
-    case "SGD" => SGD
-    case "USD" => USD
-  }
+  val supported: List[Currency] = List(AUD, CAD, CHF, EUR, GBP, NZD, JPY, SGD, USD)
+
+  private val byName: Map[String, Currency] = supported.map(c => show.show(c) -> c).toMap
+
+  def fromStringOpt(s: String): Option[Currency] = byName.get(s.toUpperCase)
+
+  def fromString(s: String): Currency =
+    fromStringOpt(s).getOrElse(throw new IllegalArgumentException(s"Unsupported currency: $s"))
 
 }

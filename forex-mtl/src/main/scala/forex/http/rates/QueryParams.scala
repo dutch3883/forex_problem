@@ -1,15 +1,22 @@
 package forex.http.rates
 
 import forex.domain.Currency
-import org.http4s.QueryParamDecoder
-import org.http4s.dsl.impl.QueryParamDecoderMatcher
+import org.http4s.{ ParseFailure, QueryParamDecoder }
+import org.http4s.dsl.impl.OptionalValidatingQueryParamDecoderMatcher
 
 object QueryParams {
 
-  private[http] implicit val currencyQueryParam: QueryParamDecoder[Currency] =
-    QueryParamDecoder[String].map(Currency.fromString)
+  private val supportedList: String =
+    Currency.supported.map(c => Currency.show.show(c)).mkString(", ")
 
-  object FromQueryParam extends QueryParamDecoderMatcher[Currency]("from")
-  object ToQueryParam extends QueryParamDecoderMatcher[Currency]("to")
+  private[http] implicit val currencyQueryParam: QueryParamDecoder[Currency] =
+    QueryParamDecoder[String].emap { s =>
+      Currency
+        .fromStringOpt(s)
+        .toRight(ParseFailure(s"Unsupported currency: '$s'", s"Must be one of: $supportedList"))
+    }
+
+  object FromQueryParam extends OptionalValidatingQueryParamDecoderMatcher[Currency]("from")
+  object ToQueryParam extends OptionalValidatingQueryParamDecoderMatcher[Currency]("to")
 
 }
